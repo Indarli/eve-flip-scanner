@@ -23,7 +23,7 @@ test("parseText находит систему", () => {
   assert.deepEqual(systems, [30000142]);
 });
 
-test("clr очищает систему целиком", () => {
+test("clr зачёркивает систему, не удаляя строки", async () => {
   const svc = makeSvc();
   svc.events.set("a", {
     key: "a",
@@ -38,8 +38,11 @@ test("clr очищает систему целиком", () => {
 
   svc.handleMessage(msg("Jita clr"));
 
-  assert.equal(svc.events.size, 0);
-  assert.equal(svc.pilots.size, 0);
+  assert.equal(svc.events.size, 1); // строка осталась
+  const snap = await svc.snapshot();
+  assert.equal(snap.pilots[0].cleared, true); // помечена зачёркнутой
+  assert.deepEqual(snap.alerts, []); // из оповещений исключена
+  assert.equal(svc.pilots.has("p"), true); // пилоты не удаляются
 });
 
 test("стоп-слова и словосочетания не становятся пилотами", () => {

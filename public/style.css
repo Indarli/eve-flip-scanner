@@ -378,6 +378,10 @@ code {
 .intel-table td.num { text-align: right; font-family: var(--mono); }
 .intel-table tr:hover { background: rgba(72,201,240,.04); }
 .intel-table tr { cursor: pointer; }
+/* зачёркнутые строки после clr/clear — остаются в таблице, но не активны */
+.intel-table tr.cleared td { text-decoration: line-through; color: var(--muted); opacity: .65; }
+.intel-table tr.cleared a { color: var(--muted); text-decoration: line-through; }
+.intel-cleared-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid rgba(120,165,225,.2); border-radius: 3px; padding: 0 3px; margin-left: 4px; vertical-align: middle; }
 .intel-table a { color: var(--text); }
 .intel-table a:hover { color: var(--accent); }
 .intel-table .ship { color: var(--muted); }
