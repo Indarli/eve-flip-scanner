@@ -1700,8 +1700,8 @@ function intelRow(p) {
       : p.trend === "away"
       ? `<span class="trend away">← от вас</span>`
       : "";
-  return `<tr data-ikey="${esc(p.key || "")}">
-    <td><div class="intel-names">${names}</div>${extra}</td>
+  return `<tr data-ikey="${esc(p.key || "")}" class="${p.cleared ? "cleared" : ""}">
+    <td><div class="intel-names">${names}</div>${extra}${p.cleared ? ` <span class="intel-cleared-tag">clr</span>` : ""}</td>
     <td class="ship">${ship}</td>
     <td>${sys}${trend}</td>
     <td class="age">${p.regionName ? esc(p.regionName) : "—"}</td>
